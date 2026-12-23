@@ -13,7 +13,8 @@ A fast, dark Fluent Windows desktop app for inspecting and managing active local
 ## Getting Started
 
 ```powershell
-cd C:\Users\otiki\.gemini\antigravity\scratch\portpilot
+git clone https://github.com/Emmaotiki5/portpilot.git
+cd portpilot
 npm install
 npm start
 ```
