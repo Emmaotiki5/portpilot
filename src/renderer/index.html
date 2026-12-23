@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>PortPilot</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+        </svg>
+      </div>
+      <span class="brand-name">PortPilot</span>
+      <span class="brand-sub">Localhost Port Manager</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="main">
+      <!-- Summary KPIs -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Active Ports</span>
+          <strong class="stat-value" id="statTotal">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Dev &amp; Web</span>
+          <strong class="stat-value accent-blue" id="statDev">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Databases</span>
+          <strong class="stat-value accent-purple" id="statDb">—</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Listener RAM</span>
+          <strong class="stat-value accent-green" id="statMem">—</strong>
+        </div>
+      </section>
+
+      <!-- Toolbar -->
+      <section class="toolbar">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input id="searchInput" type="text" placeholder="Filter by port, process name, or PID… (Ctrl+K)" autocomplete="off" />
+        </div>
+
+        <div class="pills" id="categoryPills">
+          <button class="pill active" data-cat="all">All</button>
+          <button class="pill" data-cat="dev">Dev &amp; Web</button>
+          <button class="pill" data-cat="database">Databases</button>
+          <button class="pill" data-cat="non-system">User Apps</button>
+        </div>
+
+        <div class="toolbar-right">
+          <select id="autoRefreshSelect" class="select" title="Auto-refresh interval">
+            <option value="0">Auto: Off</option>
+            <option value="3000">Auto: 3s</option>
+            <option value="5000" selected>Auto: 5s</option>
+            <option value="10000">Auto: 10s</option>
+          </select>
+          <button class="btn btn-primary" id="refreshBtn">Refresh</button>
+        </div>
+      </section>
+
+      <div id="statusBar" class="status-bar">Scanning active TCP listening ports…</div>
+
+      <!-- Table -->
+      <div class="table-card">
+        <table class="port-table">
+          <thead>
+            <tr>
+              <th>Port</th>
+              <th>Process</th>
+              <th>PID</th>
+              <th>Category</th>
+              <th>Address</th>
+              <th>Memory</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="portsTbody">
+            <tr><td colspan="7" class="empty-cell">Loading listening ports…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Slide-over Process Detail Drawer -->
+    <aside class="drawer hidden" id="detailDrawer">
+      <div class="drawer-header">
+        <h3 id="drawerTitle">Port Details</h3>
+        <button class="icon-btn" id="closeDrawerBtn">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-footer" id="drawerFooter"></div>
+    </aside>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "portpilot",
+  "version": "1.0.0",
+  "description": "Fast Windows desktop manager for active localhost ports and processes",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": ["ports", "localhost", "windows", "process-manager", "developer-tools"],
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
